@@ -9,9 +9,15 @@
 from django.urls import path
 from . import views
 
+
+app_name = 'employee'
+
 urlpatterns = [
     path('', views.home, name='home'),
     path('admin/', views.admin, name='admin_page'),
     path('alterpage/', views.alterpage, name='alterpage'),
     path('blog/', views.blog, name='blog'),
+    path("post/<int:post_id>/", views.post_page, name="post_page"),
+    path('create_employee/', views.create_employee, name='create_employee'),
+    path('view_employees/', views.view_employees, name='view_employees'),
 ]
