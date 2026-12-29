@@ -20,4 +20,6 @@ urlpatterns = [
     path("post/<int:post_id>/", views.post_page, name="post_page"),
     path('create_employee/', views.create_employee, name='create_employee'),
     path('view_employees/', views.view_employees, name='view_employees'),
+    path('edit_employee/<int:employee_id>/', views.edit_employee, name='edit_employee'),
+    path('delete_employee/<int:employee_id>/', views.delete_employee, name='delete_employee'),  
 ]

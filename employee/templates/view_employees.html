@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>View Employees</title>
 </head>
 <body>
     <h1>Employee List</h1>
@@ -25,8 +25,12 @@
                 <td>{{ employee.department }}</td>
                 <td>{{ employee.salary }}</td>
                 <td>
-                    <a href=" ">Edit</a>
-                    <a href=" ">Delete</a>
+                    <a href="{% url "employee:edit_employee" employee.id %}">Edit</a>
+                  
+                    <form action="{% url "employee:delete_employee" employee.id %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit">Delete</button>
+                    </form>
                 </td>
             </tr>
             {% endfor %}

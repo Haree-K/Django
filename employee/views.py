@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
 from .models import Employees
 
@@ -42,3 +42,22 @@ def create_employee(request):
 def view_employees(request):
     employees = Employees.objects.all()
     return render(request, 'view_employees.html', {'employees': employees})
+
+def edit_employee(request, employee_id): 
+    employee= get_object_or_404(Employees, id=employee_id)
+    if request.method=='POST':
+        employee.name=request.POST.get('name')
+        employee.email=request.POST.get('email')
+        employee.department=request.POST.get('department')
+        employee.salary=request.POST.get('salary')
+        employee.save()
+
+        return redirect('employee:view_employees')
+    return render(request, 'edit_employee.html', {'employee': employee})
+
+def delete_employee(request, employee_id):
+    if request.method == 'POST':
+        employee = get_object_or_404(Employees, id=employee_id)
+        employee.delete()
+    return redirect('employee:view_employees')
+     
