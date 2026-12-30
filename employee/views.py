@@ -1,6 +1,10 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
 from .models import Employees
+from django.contrib.auth.models import User
+from django.contrib.auth import authenticate, login
+from django.shortcuts import render, redirect
+
 
 def home(request):
     return render(request, 'index.html')
@@ -23,6 +27,7 @@ def create_employee(request):
         email = request.POST.get('email')
         department = request.POST.get('department')
         salary = request.POST.get('salary')
+        password = request.POST.get('password')
 
         # Create a new Employee object and save it to the database
         # employee = Employee(name=name, email=email, department=department, salary=salary)
@@ -35,7 +40,12 @@ def create_employee(request):
             salary=salary
         )
 
-        return redirect('employee:create_employee')  # Redirect to the home page after successful creation
+        User.objects.create_user(
+            username=name,
+            password=password,
+        )
+
+        return redirect('employee:login')  # Redirect to the home page after successful creation
 
     return render(request, 'register.html')  # Render the form for creating an employee
 
@@ -50,6 +60,7 @@ def edit_employee(request, employee_id):
         employee.email=request.POST.get('email')
         employee.department=request.POST.get('department')
         employee.salary=request.POST.get('salary')
+        employee.password=request.POST.get('password')
         employee.save()
 
         return redirect('employee:view_employees')
@@ -61,3 +72,14 @@ def delete_employee(request, employee_id):
         employee.delete()
     return redirect('employee:view_employees')
      
+def login(request):
+    if request.method =='POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+        user = authenticate(request, username=username, password=password)
+        if user is not None:
+            # login(request,user)
+            return redirect('employee:view_employees')  
+        else:
+            return render(request, 'login.html', {'error': 'Invalid username or password'})
+    return render(request, 'login.html')
