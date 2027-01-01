@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
 from .models import Employees
 from django.contrib.auth.models import User
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login ,logout
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 
@@ -75,14 +75,18 @@ def delete_employee(request, employee_id):
             employee.delete()
     return redirect('employee:view_employees')
      
-def login(request):
+def user_login(request):
     if request.method =='POST':
         username = request.POST.get('username')
         password = request.POST.get('password')
         user = authenticate(request, username=username, password=password)
         if user is not None:
-            # login(request,user)
+            # login(request,user)     
             return redirect('employee:view_employees')  
         else:
             return render(request, 'login.html', {'error': 'Invalid username or password'})
     return render(request, 'login.html')
+
+def user_logout(request):
+    logout(request)
+    return redirect('employee:login')

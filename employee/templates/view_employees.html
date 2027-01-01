@@ -39,5 +39,10 @@
             {% endfor %}
         </tbody>
     </table>
+
+    <form action="{% url 'employee:logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
 </body>
 </html>
