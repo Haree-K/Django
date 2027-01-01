@@ -4,6 +4,7 @@ from .models import Employees
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login
 from django.shortcuts import render, redirect
+from django.contrib.auth.decorators import login_required
 
 
 def home(request):
@@ -66,10 +67,12 @@ def edit_employee(request, employee_id):
         return redirect('employee:view_employees')
     return render(request, 'edit_employee.html', {'employee': employee})
 
+@login_required
 def delete_employee(request, employee_id):
     if request.method == 'POST':
-        employee = get_object_or_404(Employees, id=employee_id)
-        employee.delete()
+        if request.user.is_superuser:
+            employee = get_object_or_404(Employees, id=employee_id)
+            employee.delete()
     return redirect('employee:view_employees')
      
 def login(request):

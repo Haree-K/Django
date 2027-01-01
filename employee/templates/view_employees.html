@@ -28,11 +28,12 @@
                 <td>{{employee.password}}</td>
                 <td>
                     <a href="{% url "employee:edit_employee" employee.id %}">Edit</a>
-                  
+                    {% if request.user.is_superuser %}
                     <form action="{% url "employee:delete_employee" employee.id %}" method="post">
                         {% csrf_token %}
                         <button type="submit">Delete</button>
                     </form>
+                    {% endif %}
                 </td>
             </tr>
             {% endfor %}
